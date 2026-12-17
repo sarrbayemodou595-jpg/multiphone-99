@@ -1,1 +1,206 @@
-HTML
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MultiPhone 99</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  text-align: center;
+  color: #38bdf8;
+}
+
+.subtitle {
+  text-align: center;
+  color: #b8c5d6;
+}
+
+.dashboard {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.start {
+  background: #16a34a;
+  color: white;
+  flex: 1;
+}
+
+.stop {
+  background: #dc2626;
+  color: white;
+  flex: 1;
+}
+
+#devices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.device {
+  background: #24364d;
+  border: 1px solid #40536c;
+  padding: 13px 5px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.phone {
+  font-size: 25px;
+}
+
+.status {
+  font-size: 12px;
+  color: #fbbf24;
+}
+
+.active {
+  color: #4ade80;
+}
+
+#count {
+  font-weight: bold;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📱 MultiPhone 99</h1>
+
+<p class="subtitle">
+Centre de contrôle des sessions virtuelles
+</p>
+
+<div class="dashboard">
+
+  <p id="count">0 / 99 sessions actives</p>
+
+  <div class="buttons">
+    <button class="start" onclick="startAll()">
+      ▶ Démarrer
+    </button>
+
+    <button class="stop" onclick="stopAll()">
+      ■ Arrêter
+    </button>
+  </div>
+
+</div>
+
+<h3>Mes téléphones virtuels</h3>
+
+<div id="devices"></div>
+
+<script>
+
+const devices = Array.from(
+  {length: 99},
+  (_, index) => ({
+    id: index + 1,
+    active: false
+  })
+);
+
+function renderDevices() {
+
+  const container =
+    document.getElementById("devices");
+
+  container.innerHTML = "";
+
+  devices.forEach(device => {
+
+    const card = document.createElement("div");
+    card.className = "device";
+
+    const phone = document.createElement("div");
+    phone.className = "phone";
+    phone.textContent = "📱";
+
+    const name = document.createElement("strong");
+    name.textContent = "Virtuel " + device.id;
+
+    const status = document.createElement("p");
+    status.className = device.active
+      ? "status active"
+      : "status";
+
+    status.textContent = device.active
+      ? "Actif"
+      : "Arrêté";
+
+    card.append(phone, name, status);
+    container.appendChild(card);
+
+  });
+
+  updateCount();
+}
+
+function updateCount() {
+
+  const active = devices.filter(
+    device => device.active
+  ).length;
+
+  document.getElementById("count").textContent =
+    active + " / 99 sessions actives";
+}
+
+function startAll() {
+
+  devices.forEach(device => {
+    device.active = true;
+  });
+
+  renderDevices();
+}
+
+function stopAll() {
+
+  devices.forEach(device => {
+    device.active = false;
+  });
+
+  renderDevices();
+}
+
+renderDevices();
+
+</script>
+
+</body>
+</html>
+
